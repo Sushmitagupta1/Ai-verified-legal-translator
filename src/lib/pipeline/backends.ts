@@ -269,7 +269,8 @@ async function tryPopplerRender(buffer: Buffer, pageNumber: number, dpi: number)
 function findExecutable(name: string): string | null {
   const pathVar = process.env.PATH ?? "";
   const exts = process.platform === "win32" ? (process.env.PATHEXT ?? ".EXE;.CMD;.BAT").split(";") : [""];
-  for (const dir of pathVar.split(process.platform === "win32" ? ";" : ":")) {
+  const dirs = [...pathVar.split(process.platform === "win32" ? ";" : ":"), ...config.extraBinDirs];
+  for (const dir of dirs) {
     if (!dir) continue;
     for (const ext of exts) {
       // The callers already include the extension on Windows ("tesseract.exe");

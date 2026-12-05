@@ -39,6 +39,19 @@ export const config = {
   maxPages: envInt("NYD_MAX_PAGES", 400),
 
   /**
+   * Extra directories searched for external binaries (tesseract, pdftoppm).
+   *
+   * Windows installers often put the binary under Program Files without adding
+   * it to PATH, which made the pipeline report "OCR: none" on a machine where
+   * Tesseract was in fact installed. Semicolon-separated on Windows,
+   * colon-separated elsewhere.
+   */
+  extraBinDirs: (process.env.NYD_BIN_DIRS ?? "")
+    .split(path.delimiter)
+    .map((dir) => dir.trim())
+    .filter(Boolean),
+
+  /**
    * Target token budget per translation chunk (Gujarati source side).
    *
    * 1400 is what a local model on an 8 GiB GPU actually manages. Measured on a

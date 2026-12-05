@@ -818,6 +818,56 @@ li {
   line-height: 1.5;
 }
 
+/* ── Access gate ───────────────────────────────────────────────────────── */
+
+.auth-panel {
+  max-width: 430px;
+  margin: 48px auto;
+  padding: 28px;
+}
+
+.auth-panel h1 {
+  margin: 4px 0 8px;
+  font-size: 30px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.auth-form label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.auth-form input[type="password"] {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+}
+
+.auth-form input[type="password"]:focus {
+  outline: 2px solid var(--evergreen-3);
+  outline-offset: 1px;
+  border-color: var(--evergreen-3);
+}
+
+.auth-form .btn {
+  margin-top: 6px;
+  width: 100%;
+}
+
 /* ── Document page ─────────────────────────────────────────────────────── */
 
 .crumbs {

@@ -309,6 +309,10 @@ written in milliseconds and says the same thing a model would; set
 | `NYD_RENDER_DPI` | `300` | DPI used when rasterising a scanned page |
 | `NYD_MAX_DPI` | `400` | Upper bound on the above |
 | `NYD_OCR_CONCURRENCY` | `2` | Scanned pages OCR'd at once; raise for a multi-core host, lower for a shared OCR service |
+| `NYD_BIN_DIRS` | — | Extra directories to search for `tesseract` and `pdftoppm` when they are installed outside `PATH` (semicolon-separated on Windows) |
+| `TESSDATA_PREFIX` | — | Directory containing `guj.traineddata` when the language pack is installed outside Tesseract's own `tessdata` folder |
+| **Access** | | |
+| `NYD_ACCESS_PASSWORD` | *(empty — gate disabled)* | Password required for every page and API route when the app is reachable outside localhost. Set this before publishing a tunnel or opening a firewall port; blank is only safe on a trusted LAN |
 
 ---
 
@@ -357,6 +361,33 @@ Uploads beyond the first wait in an in-process queue with a visible position, so
 two people do not halve each other's GPU throughput. The document page shows each
 stage's duration, the report's `draft`/`final` state and what the meaning-level
 audit actually covered.
+
+### Production and free public access
+
+The app is a single Next.js process plus local SQLite, uploads and exports. It
+does not fit a serverless host (Vercel/Netlify) without replacing storage and the
+job queue, so run it on the machine that has the GPU and the data:
+
+```bash
+npm run build
+npm run start                      # http://localhost:3100 and http://<LAN-IP>:3100
+```
+
+Set `NYD_ACCESS_PASSWORD` before anyone outside your network can reach it; the
+login gate protects every page and API route except `/api/health`.
+
+For a free public URL without an account, a Cloudflare Quick Tunnel proxies to
+the local port:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:3100
+```
+
+The `https://*.trycloudflare.com` address is temporary, changes on every restart
+and only works while this machine and the tunnel process stay running. Case
+files are still stored and processed locally; Cloudflare only forwards requests.
+For an address that survives restarts, use a named Cloudflare tunnel or a
+reverse proxy on a server you control instead.
 
 ---
 
